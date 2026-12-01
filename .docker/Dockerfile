@@ -27,7 +27,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- \
 
 # Installer Symfony CLI
 RUN curl -sS https://get.symfony.com/cli/installer | bash \
-    && mv /root/.symfony*/bin/symfony /usr/local/bin/symfony
+    && mv /root/.config/symfony-cli/bin/symfony /usr/local/bin/symfony
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
